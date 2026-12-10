@@ -16,7 +16,7 @@
   var canvas, ctx, bg, W = 0, H = 0, dpr = 1, cols = 0, rows = 0;
   var glow, glyph, active = [], glyphCells = [];
   var bees = [], pointer = { x: 0, y: 0, t: -1e9 };
-  var running = false, visible = true, raf = 0, last = 0, probe = [], probeStart = 0, passed = false, slowRun = 0, dead = false;
+  var running = false, visible = true, raf = 0, last = 0, probe = [], probeStart = 0, passed = false, nameFx = false, slowRun = 0, dead = false;
 
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function cellAt(x, y) {
@@ -70,7 +70,9 @@
     cols = Math.ceil(W / P) + 2; rows = Math.ceil(H / DY) + 2;
     glow = new Float32Array(cols * rows); active = [];
     maskName();
-    paintBase(passed ? 1 : 0);
+    nameFx = parseFloat(getComputedStyle(name).fontSize) >= 112;  // smaller letters don't survive the 12px grid
+    hero.classList.toggle('fx-name', passed && nameFx);
+    paintBase(passed && nameFx ? 1 : 0);
     var want = Math.max(14, Math.min(42, Math.round(W * H / 26000)));
     while (bees.length < want) bees.push(bee(rnd(0, W), rnd(0, H)));
     bees.length = want;
@@ -113,7 +115,7 @@
     for (var a = 0; a < active.length; a++) {
       var i = active[a], g = glow[i];
       if (g < 0.02) { glow[i] = 0; continue; }
-      var on = glyph[i] && passed;
+      var on = glyph[i] && passed && nameFx;
       ctx.fillStyle = 'rgba(' + (on || g > 1 ? PALE : HONEY) + ',' + Math.min(1, g) + ')';
       ctx.beginPath(); ctx.arc(cx(i), cy(i), P * (on ? 0.44 : 0.12 + 0.26 * Math.min(1, g)), 0, 6.2832); ctx.fill();
       glow[i] = g * decay; next.push(i);
@@ -130,12 +132,12 @@
 
   /* hand the name over from the HTML heading to the dots */
   function takeOver() {
-    passed = true; hero.classList.add('fx');
+    passed = true; hero.classList.add('fx'); hero.classList.toggle('fx-name', nameFx);
     var t0 = performance.now();
     (function fade() {
       if (dead) return;
       var k = Math.min(1, (performance.now() - t0) / 700);
-      paintBase(k);
+      paintBase(nameFx ? k : 0);
       if (k < 1) requestAnimationFrame(fade);
     })();
   }
@@ -143,7 +145,7 @@
   /* too slow: put the plain header back and stop for good */
   function giveUp() {
     dead = true; running = false; cancelAnimationFrame(raf);
-    hero.classList.remove('fx');
+    hero.classList.remove('fx', 'fx-name');
     [bg, canvas].forEach(function (el) { if (el && el.parentNode) el.parentNode.removeChild(el); });
     window.removeEventListener('resize', onResize);
   }

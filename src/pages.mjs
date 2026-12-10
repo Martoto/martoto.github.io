@@ -5,20 +5,17 @@ import { esc } from './site.mjs';
 const pname = (c, p) => p.name ? esc(p.name) : c.t(`p.${p.id}.name`);
 const pnameRaw = (c, p) => p.name || c.raw(`p.${p.id}.name`);
 
-/* a 9x9 bitmap as a honeycomb of dots; lit dots carry their order for the hover sweep */
+/* a 9x9 bitmap as a dot matrix; lit dots carry their order for the hover sweep */
 function dots(p) {
-  const P = 10, DY = 8.66;
   let lit = '';
   p.icon.forEach((row, r) => [...row].forEach((b, col) => {
-    if (b !== '#') return;
-    const x = (5 + col * P + (r % 2 ? P / 2 : 0)).toFixed(1), y = (5 + r * DY).toFixed(1);
-    lit += `<circle cx="${x}" cy="${y}" r="3.7" style="--d:${r + col}"/>`;
+    if (b === '#') lit += `<circle cx="${5 + col * 10}" cy="${5 + r * 10}" r="3.6" style="--d:${r + col}"/>`;
   }));
-  return `<svg class="dots" viewBox="0 0 100 80" aria-hidden="true"><rect width="100" height="80" fill="url(#comb)"/>${lit}</svg>`;
+  return `<svg class="dots" viewBox="0 0 90 90" aria-hidden="true"><rect width="90" height="90" fill="url(#comb)"/>${lit}</svg>`;
 }
 
 /* the background comb every icon shares, defined once per page */
-const COMB = `<svg width="0" height="0" class="defs" aria-hidden="true"><defs><pattern id="comb" width="10" height="17.32" patternUnits="userSpaceOnUse" x="0" y="0"><circle cx="5" cy="5" r="1.3"/><circle cx="10" cy="13.66" r="1.3"/><circle cx="0" cy="13.66" r="1.3"/></pattern></defs></svg>`;
+const COMB = `<svg width="0" height="0" class="defs" aria-hidden="true"><defs><pattern id="comb" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.3"/></pattern></defs></svg>`;
 
 function links(c, p) {
   if (!p.links.length) return '';

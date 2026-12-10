@@ -34,7 +34,7 @@
   "p.robinho.body": "Der Roboter läuft auf einem ESP32 und bekommt neue Programme aus einem Blockeditor im Browser. Ein Flask-Server koordiniert den Roboter, die Lichter und Taster der Arena und eine Webcam, die den Roboter an seinem ARTag erkennt und seine Position auf den Arenaboden abbildet. Eine Webseite zeigt die Arena live.",
   "p.irai.line": "Ein Forschungsunternehmen, benannt nach einer stachellosen Biene, das misst, wie viele unabhängige Meinungen ein Schwarm von KI-Agenten wirklich hat.",
   "p.irai.body": "Kopien eines Modells bringen mehr Menge, nicht mehr Meinungen. IRAI misst, wie oft Agenten dieselben Fehler machen, und berechnet daraus eine effektive Gruppengröße. Außerdem erstellt es aus Wahl- und Zensusdaten eine synthetische Bevölkerung Brasiliens. Das erste Paper, Echoes of Humanity, wurde auf der AMCIS 2026 vorgestellt.",
-  "p.palomitas.line": "Ein Automat, der Popcorn mit Heißluft und ohne Öl zubereitet, wenn man per Handy bestellt und bezahlt. Ich habe die Firmware geschrieben.",
+  "p.palomitas.line": "Ein Automat, der Popcorn mit Heißluft und ohne Öl zubereitet, wenn man per Handy bestellt und bezahlt. Die Firmware liegt auf GitHub.",
   "p.treasury.name": "Tokenisierung von Staatsanleihen",
   "p.treasury.line": "Tokenisierte brasilianische Staatsanleihen als Sicherheit für Studienkredite, mit den Smart Contracts für den Betrieb. In einem landesweiten Wettbewerb zweiter Platz für die App und dritter für die Abschlussarbeit.",
   "p.marginlight.line": "Ein Schreib-Skill für KI-Agenten. Er prüft den Aufbau eines Manuskripts, von Akten und Beats bis zu Figurenbögen, und schreibt nie die Prosa um.",

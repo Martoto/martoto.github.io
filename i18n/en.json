@@ -34,7 +34,7 @@
   "p.robinho.body": "The robot runs on an ESP32 and takes new programs from a block editor in the browser. A Flask server coordinates the robot, the arena's lights and buttons, and a webcam that finds the robot by its ARTag and maps it onto the arena floor. A web page shows the arena live.",
   "p.irai.line": "A research company, named after a stingless bee, that measures how many independent opinions a swarm of AI agents really holds.",
   "p.irai.body": "Copies of one model add volume, not opinions. IRAI measures how often agents make the same mistakes and turns that into an effective crowd size. It also builds a synthetic population of Brazil from electoral and census data. The first paper, Echoes of Humanity, was presented at AMCIS 2026.",
-  "p.palomitas.line": "A vending machine that pops corn with hot air, no oil, when you order and pay from your phone. I wrote its firmware.",
+  "p.palomitas.line": "A vending machine that pops corn with hot air, no oil, when you order and pay from your phone. The firmware is on GitHub.",
   "p.treasury.name": "Treasury bond tokenization",
   "p.treasury.line": "Brazilian Treasury bonds, tokenized, as collateral for student loans, with the smart contracts to run it. Second place for the app and third for the thesis in a national challenge.",
   "p.marginlight.line": "A writing skill for AI agents. It checks a manuscript's structure, from acts and beats to character arcs, and never rewrites your prose.",

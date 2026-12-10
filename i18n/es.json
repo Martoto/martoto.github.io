@@ -34,7 +34,7 @@
   "p.robinho.body": "El robot corre en un ESP32 y recibe programas nuevos desde un editor de bloques en el navegador. Un servidor Flask coordina el robot, las luces y los botones de la arena, y una webcam que encuentra al robot por su ARTag y lo ubica sobre el piso de la arena. Una página web muestra la arena en vivo.",
   "p.irai.line": "Una empresa de investigación, con nombre de abeja sin aguijón, que mide cuántas opiniones independientes tiene en realidad un enjambre de agentes de IA.",
   "p.irai.body": "Las copias de un mismo modelo suman volumen, no opiniones. IRAI mide con qué frecuencia los agentes cometen los mismos errores y convierte eso en un tamaño efectivo de multitud. También construye una población sintética de Brasil a partir de datos electorales y del censo. El primer artículo, Echoes of Humanity, se presentó en AMCIS 2026.",
-  "p.palomitas.line": "Una máquina expendedora que hace palomitas con aire caliente, sin aceite, cuando pides y pagas desde el teléfono. Escribí su firmware.",
+  "p.palomitas.line": "Una máquina expendedora que hace palomitas con aire caliente, sin aceite, cuando pides y pagas desde el teléfono. El firmware está en GitHub.",
   "p.treasury.name": "Tokenización de bonos del Tesoro",
   "p.treasury.line": "Bonos del Tesoro de Brasil tokenizados como garantía de préstamos estudiantiles, con los contratos inteligentes para operarlo. Segundo lugar por la aplicación y tercero por la tesis en un desafío nacional.",
   "p.marginlight.line": "Una skill de escritura para agentes de IA. Revisa la estructura de un manuscrito, desde los actos y beats hasta los arcos de los personajes, y nunca reescribe tu prosa.",

@@ -1,6 +1,6 @@
 import { esc, jsonScript } from './site.mjs';
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Doto:ROND,wght@0..100,500..900&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Doto:ROND,wght@100,800..900&display=swap';
 
 /* the mark: a hexagon of dots with a bee in the middle cell */
 export function mark(cls = 'mark') {
