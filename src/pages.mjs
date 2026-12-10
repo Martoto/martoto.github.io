@@ -1,4 +1,5 @@
 import { esc } from './site.mjs';
+import { profiles, ICONS } from './layout.mjs';
 
 /* ---------- shared pieces ---------- */
 
@@ -41,11 +42,6 @@ function project(c, p, i) {
 </li>`;
 }
 
-function archiveRow(c, p) {
-  const href = p.links[0] && p.links[0][1];
-  return `<li><span class="an">${href ? `<a href="${href}">${pname(c, p)}</a>` : pname(c, p)}</span> <span class="al">${c.t(`p.${p.id}.line`)}</span> <span class="yr">${p.year}</span></li>`;
-}
-
 function dates(c, j) {
   return `${c.month(j.start)} – ${j.end ? c.month(j.end) : c.t('work.present')}`;
 }
@@ -75,7 +71,7 @@ function person(c) {
     worksFor: { '@type': 'Organization', name: cv.jobs[0].org, url: cv.jobs[0].url },
     alumniOf: { '@type': 'CollegeOrUniversity', name: c.raw('edu.school'), url: cv.education.url },
     address: { '@type': 'PostalAddress', addressLocality: cv.city, addressRegion: cv.region, addressCountry: cv.country },
-    sameAs: [cv.github, cv.linkedin],
+    sameAs: [cv.github, cv.linkedin, cv.scholar].filter(Boolean),
     knowsLanguage: cv.spoken,
     knowsAbout: [...cv.skills.code, ...cv.skills.platform, 'Machine learning', 'Large language models'],
     hasCredential: cv.certifications.map(x => ({ '@type': 'EducationalOccupationalCredential', name: `${x.name} (${x.code})`, credentialCategory: 'certification', recognizedBy: { '@type': 'Organization', name: 'Microsoft' } })),
@@ -103,7 +99,7 @@ export const home = {
   meta: c => ({ title: c.raw('meta.title'), description: c.raw('meta.desc') }),
   jsonld: c => {
     const page = c.abs(c.url(''));
-    const ranked = c.site.projects.filter(p => p.tier !== 'archive');
+    const ranked = c.site.projects;
     return [{
       '@context': 'https://schema.org', '@type': 'ProfilePage', '@id': `${page}#page`, url: page,
       name: c.raw('meta.title'), description: c.raw('meta.desc'), inLanguage: c.lang, dateModified: c.site.LASTMOD,
@@ -116,13 +112,13 @@ export const home = {
   },
   body: c => {
     const { cv, projects } = c.site;
-    const ranked = projects.filter(p => p.tier !== 'archive');
-    const archive = projects.filter(p => p.tier === 'archive');
+    const ranked = projects;
     return `${COMB}
 <section class="hero" id="hero">
   <div class="wrap">
     <h1 class="name"><span>${esc(cv.givenName)}</span> <span>${esc(cv.familyName)}</span></h1>
     <p class="lede">${c.t('hero.lede')}</p>
+    <ul class="profiles" aria-label="${c.t('social.label')}">${profiles(c).map(x => `<li><a href="${x.href}" rel="me">${ICONS[x.id]}<span>${x.label}</span></a></li>`).join('')}</ul>
     <p class="ctas"><a class="btn primary" href="#projects">${c.t('hero.cta_projects')}</a><a class="btn" href="${c.url('cv/')}">${c.t('hero.cta_cv')}</a></p>
   </div>
 </section>
@@ -131,15 +127,10 @@ export const home = {
   <div class="wrap">
     <div class="sec-head">
       <h2 id="projects-h">${c.t('projects.h2')}</h2>
-      <p>${c.t('projects.lede')}</p>
     </div>
     <ol class="ranked">
 ${ranked.map((p, i) => project(c, p, i)).join('\n')}
     </ol>
-    <h3 class="arch-h">${c.t('projects.archive_h3')}</h3>
-    <ul class="archive">
-${archive.map(p => archiveRow(c, p)).join('\n')}
-    </ul>
   </div>
 </section>
 
@@ -148,7 +139,6 @@ ${archive.map(p => archiveRow(c, p)).join('\n')}
     <h2 id="about-h">${c.t('about.h2')}</h2>
     <div class="prose">
       <p>${c.t('about.p1')}</p>
-      <p>${c.t('about.p2')}</p>
     </div>
   </div>
 </section>

@@ -1,5 +1,5 @@
 {
-  "_notes": "Facts from the CV that don't change between languages. The words (job titles, bullet points, degree) live in i18n/<lang>.json under job.<id>.* and edu.*; each job's bullet count here must match the job.<id>.b1..bN keys. When the CV changes: replace assets/Daniel_Salles_CV.pdf, edit this file and i18n/en.json, then the other languages, set updated, and run node build.mjs.",
+  "_notes": "Facts from the CV that don't change between languages. The words (job titles, bullet points, degree) live in i18n/<lang>.json under job.<id>.* and edu.*; each job's bullet count here must match the job.<id>.b1..bN keys. When the CV changes: replace assets/Daniel_Salles_CV.pdf, edit this file and i18n/en.json, then the other languages, set updated, and run node build.mjs. scholar: set it to the Google Scholar profile URL once there is one; until then the profile links point to the paper.",
   "updated": "2026-12",
   "name": "Daniel Salles",
   "givenName": "Daniel",
@@ -10,23 +10,100 @@
   "email": "daniel.sant.salles@gmail.com",
   "github": "https://github.com/Martoto",
   "linkedin": "https://www.linkedin.com/in/daniel-salles-b0b1361a5/",
+  "scholar": null,
+  "paper": "https://aisel.aisnet.org/amcis2026/ai_aiaa/ai_aiaa/8",
   "pdf": "assets/Daniel_Salles_CV.pdf",
   "jobs": [
-    { "id": "guidewire", "org": "Guidewire Software", "url": "https://www.guidewire.com", "start": "2026-03", "end": null, "bullets": 5 },
-    { "id": "microsoft", "org": "Microsoft", "url": "https://www.microsoft.com", "start": "2025", "end": "2026", "bullets": 3 },
-    { "id": "bradesco", "org": "Bradesco", "url": "https://banco.bradesco", "start": "2023-03", "end": "2024-10", "bullets": 2 },
-    { "id": "sinqia", "org": "Sinqia", "url": "https://www.sinqia.com.br", "start": "2020-02", "end": "2022-01", "bullets": 1 }
+    {
+      "id": "guidewire",
+      "org": "Guidewire Software",
+      "url": "https://www.guidewire.com",
+      "start": "2026-03",
+      "end": null,
+      "bullets": 5
+    },
+    {
+      "id": "microsoft",
+      "org": "Microsoft",
+      "url": "https://www.microsoft.com",
+      "start": "2025",
+      "end": "2026",
+      "bullets": 3
+    },
+    {
+      "id": "bradesco",
+      "org": "Bradesco",
+      "url": "https://banco.bradesco",
+      "start": "2023-03",
+      "end": "2024-10",
+      "bullets": 2
+    },
+    {
+      "id": "sinqia",
+      "org": "Sinqia",
+      "url": "https://www.sinqia.com.br",
+      "start": "2020-02",
+      "end": "2022-01",
+      "bullets": 1
+    }
   ],
   "skills": {
-    "code": ["C#", ".NET", "ASP.NET", "Java", "Spring Boot", "Python", "Django", "JavaScript", "React", "Angular"],
-    "platform": ["Azure", "Docker", "Kubernetes", "CI/CD", "PostgreSQL", "SQL Server", "MongoDB", "Redis", "Dynatrace", "JUnit", "JMeter"]
+    "code": [
+      "C#",
+      ".NET",
+      "ASP.NET",
+      "Java",
+      "Spring Boot",
+      "Python",
+      "Django",
+      "JavaScript",
+      "React",
+      "Angular"
+    ],
+    "platform": [
+      "Azure",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "PostgreSQL",
+      "SQL Server",
+      "MongoDB",
+      "Redis",
+      "Dynatrace",
+      "JUnit",
+      "JMeter"
+    ]
   },
   "certifications": [
-    { "name": "Microsoft Azure Developer Associate", "code": "AZ-204" },
-    { "name": "Microsoft Azure Fundamentals", "code": "AZ-900" },
-    { "name": "Microsoft Azure Data Fundamentals", "code": "DP-900" }
+    {
+      "name": "Microsoft Azure Developer Associate",
+      "code": "AZ-204"
+    },
+    {
+      "name": "Microsoft Azure Fundamentals",
+      "code": "AZ-900"
+    },
+    {
+      "name": "Microsoft Azure Data Fundamentals",
+      "code": "DP-900"
+    }
   ],
-  "spoken": ["pt", "en", "es", "fr", "de"],
-  "awards": ["owk", "treasury", "clashnft"],
-  "education": { "id": "utfpr", "url": "https://www.utfpr.edu.br", "start": "2018", "end": "2024" }
+  "spoken": [
+    "pt",
+    "en",
+    "es",
+    "fr",
+    "de"
+  ],
+  "awards": [
+    "owk",
+    "treasury",
+    "clashnft"
+  ],
+  "education": {
+    "id": "utfpr",
+    "url": "https://www.utfpr.edu.br",
+    "start": "2018",
+    "end": "2024"
+  }
 }
